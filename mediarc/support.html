@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메디악 지원</title>
+<style>
+  :root { color-scheme: light dark; --ink: #16181d; --sub: #5b6270; --line: #e3e6eb; --bg: #ffffff; --accent: #1f5fd1; --soft: #f4f6f9; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eceef2; --sub: #a3a9b5; --line: #2c3038; --bg: #111317; --accent: #7aa7ff; --soft: #1a1d23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 72px; }
+  h1 { font-size: 1.75rem; line-height: 1.3; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .meta { color: var(--sub); margin: 0 0 28px; }
+  h2 { font-size: 1.1rem; margin: 36px 0 12px; letter-spacing: -0.01em; }
+  p, li { margin: 0 0 10px; }
+  ol { padding-left: 1.3em; }
+  .contact { background: var(--soft); border-radius: 12px; padding: 18px; margin: 0 0 8px; }
+  .contact a { font-weight: 600; font-size: 1.05rem; }
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--sub); font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 10px 0 0; color: var(--ink); }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; color: var(--sub); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>메디악 지원</h1>
+  <p class="meta">공부하던 화면 위 작은 창에 의학 약어 뜻을 보여 주는 학습용 사전이에요.</p>
+
+  <div class="contact">
+    <p>궁금한 점이나 뜻이 이상한 약어는 메일로 알려 주세요.</p>
+    <a href="mailto:dldydghk03@gmail.com?subject=%5B%EB%A9%94%EB%94%94%EC%95%85%5D%20%EB%AC%B8%EC%9D%98">dldydghk03@gmail.com</a>
+  </div>
+
+  <h2>이렇게 써요</h2>
+  <ol>
+    <li>메디악에서 '읽기 시작'을 눌러요.</li>
+    <li>시스템 화면 공유 창에서 허용해요.</li>
+    <li>필기 앱이나 강의록 앱으로 가면, 화면에 나온 약어의 뜻이 작은 창에 떠요.</li>
+  </ol>
+
+  <h2>자주 묻는 질문</h2>
+  <details>
+    <summary>작은 창이 뜨지 않아요.</summary>
+    <p>메디악에서 '읽기 시작'을 누른 뒤 화면 공유를 허용했는지 확인해 주세요. 기기 설정에서 '화면 속 화면(PIP)'이 꺼져 있으면 작은 창이 뜨지 않아요. 메디악은 iOS·iPadOS 27 이상에서 사용할 수 있어요. 화면 읽기에는 시스템 화면 공유가 필요해요. 공유를 취소하거나 중단했으면 메디악에서 ‘읽기 시작’을 다시 누르세요. 공유 없이 공부하려면 ‘사전’ 탭에서 eGFR처럼 찾고 싶은 약어를 입력하세요. 인터넷 연결 없이도 검색할 수 있어요.</p>
+  </details>
+  <details>
+    <summary>약어 뜻이 이상하거나 빠진 약어가 있어요.</summary>
+    <p>약어 화면 아래 '뜻이 이상해요'를 누르면 바로 메일로 알릴 수 있어요. 사전에 없는 약어는 직접 추가할 수도 있어요.</p>
+  </details>
+  <details>
+    <summary>뜻이 여러 개인 약어는 어떻게 골라요?</summary>
+    <p>화면의 다른 낱말과 약어, 고른 공부 과목을 보고 맞는 뜻을 먼저 보여 줘요. 다른 뜻은 작은 창의 앞뒤 버튼이나 앱의 상세 화면에서 볼 수 있어요.</p>
+  </details>
+  <details>
+    <summary>화면 내용이 어디로 가나요?</summary>
+    <p>어디로도 가지 않아요. 화면은 기기 안에서만 읽고, 저장하거나 보내지 않아요. 회원 가입도, 광고도 없어요.</p>
+  </details>
+  <details>
+    <summary>단어장과 설정을 지우고 싶어요.</summary>
+    <p>앱 설정에서 기록을 지울 수 있어요. 앱을 지우면 단어장과 설정이 함께 지워져요.</p>
+  </details>
+  <details>
+    <summary>진료에 써도 되나요?</summary>
+    <p>메디악은 학습 참고용 사전이에요. 시험 전에는 강의록으로 확인하고, 진단·치료 같은 진료 판단에는 쓰지 마세요.</p>
+  </details>
+
+  <footer><a href="privacy.html">개인정보 처리방침</a></footer>
+</main>
+</body>
+</html>
