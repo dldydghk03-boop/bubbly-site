@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메디악 サポート</title>
+<style>
+  :root { color-scheme: light dark; --ink: #16181d; --sub: #5b6270; --line: #e3e6eb; --bg: #ffffff; --accent: #1f5fd1; --soft: #f4f6f9; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eceef2; --sub: #a3a9b5; --line: #2c3038; --bg: #111317; --accent: #7aa7ff; --soft: #1a1d23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 72px; }
+  h1 { font-size: 1.75rem; line-height: 1.3; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .meta { color: var(--sub); margin: 0 0 28px; }
+  h2 { font-size: 1.1rem; margin: 36px 0 12px; letter-spacing: -0.01em; }
+  p, li { margin: 0 0 10px; }
+  ol { padding-left: 1.3em; }
+  .contact { background: var(--soft); border-radius: 12px; padding: 18px; margin: 0 0 8px; }
+  .contact a { font-weight: 600; font-size: 1.05rem; }
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--sub); font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 10px 0 0; color: var(--ink); }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; color: var(--sub); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>메디악 サポート</h1>
+  <p class="meta">勉強中の画面の上の小さなウィンドウに、医学略語の意味を表示する学習用辞書です。</p>
+  <div class="contact">
+    <p>ご質問や、意味がおかしい略語はメールでお知らせください。</p>
+    <a href="mailto:dldydghk03@gmail.com?subject=%5B%EB%A9%94%EB%94%94%EC%95%85%5D%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">dldydghk03@gmail.com</a>
+  </div>
+  <h2>使い方</h2>
+  <ol>
+    <li>메디악で‘読み取り開始’を押します。</li>
+    <li>システムの画面共有の画面で許可します。</li>
+    <li>ノートや講義資料のアプリに移ると、画面の略語の意味が小さなウィンドウに表示されます。</li>
+  </ol>
+  <h2>よくある質問</h2>
+  <details><summary>小さなウィンドウが表示されません。</summary><p>‘読み取り開始’を押して画面共有を許可したか確認してください。設定でピクチャ・イン・ピクチャがオフだと表示されません。アプリの利用にはiOSまたはiPadOS 27以降が必要です。画面の読み取りにはシステムの画面共有も必要です。共有をキャンセルまたは終了した後は「読み取り開始」から再開できます。共有を使わずに調べるには、「辞書」タブでeGFRなどの略語を入力してください。オフラインでも検索できます。</p></details>
+  <details><summary>意味がおかしい、または足りない略語があります。</summary><p>略語の画面の‘意味がおかしい’から、そのままメールでお知らせいただけます。辞書にない略語は自分で追加することもできます。</p></details>
+  <details><summary>意味が複数ある略語はどう選ばれますか?</summary><p>画面の他の単語や略語、選んだ教科をもとに、合う意味を先に表示します。他の意味は小さなウィンドウのボタンやアプリの詳細画面で見られます。</p></details>
+  <details><summary>画面の内容はどこへ送られますか?</summary><p>どこにも送られません。画面は端末内でのみ読み取り、保存も送信もしません。会員登録も広告もありません。</p></details>
+  <details><summary>どの言語を読み取りますか?</summary><p>端末の言語に合わせます。日本語の端末では日本語と英語、韓国語の端末では韓国語と英語を読み取ります。設定の‘認識言語’で変更できます。</p></details>
+  <details><summary>診療に使えますか?</summary><p>메디악は学習用の参考辞書です。試験前には講義資料で確認し、診断・治療などの診療の判断には使わないでください。日本語の名称と説明は韓国語の原文からの機械翻訳で、臨床医による確認は受けていません。</p></details>
+  <footer><a href="privacy-ja.html">プライバシーポリシー</a> · <a href="support.html">한국어</a> · <a href="support-en.html">English</a></footer>
+</main>
+</body>
+</html>

@@ -13,7 +13,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#071722">
 <!-- 받기 페이지(2026-10-18 WORLD H — 바이럴 고리): 보내기 글의 링크 #BGL1.… 을 열면 방울을 보여 주고, 앱이 있으면 bubbly:// 로 바로 받고, 없으면 설치로.
-     서버 없음 — 코드는 주소의 # 뒤라 서버로 가지 않는다(GitHub Pages 정적 파일). 스토어 주소가 생기면 아래 STORE 두 줄만 채운다. -->
+     서버 없음 — 코드는 주소의 # 뒤라 서버로 가지 않는다(GitHub Pages 정적 파일). 스토어 주소는 앱 설정에서 받기 페이지 생성 때 반영한다. -->
 <style>
   :root{--text:rgba(248,247,242,.94); --dim:rgba(225,236,244,.62); --accent:#53D7C2; --ink:#03241E; --fill:rgba(255,255,255,.08);}
   *{box-sizing:border-box}
@@ -40,6 +40,7 @@
   .sub{background:var(--fill); color:var(--text);}
   .hint{color:var(--dim); font-size:13px; line-height:1.5; margin:18px 0 0;}
   .bad{color:#FF9E8C;}
+  .manual{width:100%; margin-top:12px; padding:12px; border:1px solid var(--dim); border-radius:12px; color:var(--text); background:#0b2533; font:inherit;}
   footer{margin-top:36px; color:var(--dim); font-size:12px;} footer a{color:var(--dim);}
   [hidden]{display:none !important;}
 </style>
@@ -56,29 +57,36 @@
     <p class="note" id="note" hidden></p>
   </div>
   <p class="hint bad" id="bad" hidden>방울 글을 찾지 못했어요. 받은 글을 처음부터 끝까지 복사해서 앱의 ‘받기’에 붙여 넣어 주세요.</p>
-  <button type="button" class="go" id="open">방울 플래너로 받기</button>
+  <a class="btn go" id="open" hidden>방울 플래너로 받기</a>
   <button type="button" class="sub" id="copy">글 복사하기</button>
-  <a class="btn sub" id="ios" hidden>App Store에서 받기</a>
-  <a class="btn sub" id="android" hidden>Google Play에서 받기</a>
-  <p class="hint" id="hint">앱이 있으면 바로 열려요. 없으면 글을 복사해 두고 설치한 뒤 ‘받기’에 붙여 넣어요.</p>
+  <textarea class="manual" id="manual" rows="2" readonly hidden aria-labelledby="copy" spellcheck="false"></textarea>
+  <a class="btn sub" id="ios" target="_blank" rel="noopener noreferrer" hidden>App Store에서 받기</a>
+  <a class="btn sub" id="android" target="_blank" rel="noopener noreferrer" hidden>Google Play에서 받기</a>
+  <p class="hint" id="hint" role="status">앱이 있으면 바로 열려요. 없으면 글을 복사해 두고 설치한 뒤 ‘받기’에 붙여 넣어요.</p>
   <footer><a href="privacy.html" id="pv">개인정보처리방침</a></footer>
 </main>
 <script>
 (function(){
   'use strict';
-  var STORE_IOS='', STORE_ANDROID='';   // 스토어 주소가 생기면 여기만(docs/STORE.md)
+  var stores={"ios":"","android":""};   // generated from app/src/config.js
   // 말: 받는 사람 폰의 말(ko · ja · 그 밖은 영어). 2026-10-30 일본어 — 전에는 일본어 폰에 영어가 떴다
   var LG=/^ko/i.test(navigator.language||'')? 'ko' : /^ja/i.test(navigator.language||'')? 'ja' : 'en', EN=LG!=='ko', JA=LG==='ja';
   var T=JA? {title:'しずくが届きました', from:'{from}さんから', fromAnon:'友達から', open:'しずくプランナーで受け取る', copy:'文章をコピー', copied:'コピーしました · アプリの「受け取る」に貼り付けてください', bad:'しずくが見つかりませんでした。届いた文章を最初から最後までコピーして、アプリの「受け取る」に貼り付けてください。',
-      hint:'アプリがあればすぐに開きます。なければしずくをコピーしておきます。インストール後に「受け取る」に貼り付けてください。', copiedAuto:'しずくをコピーしました · インストール後に「受け取る」に貼り付けてください', landTitle:'しずくプランナー', landSub:'やることがしずくになって浮かぶプランナー', later:'あとで', ios:'App Storeで入手', android:'Google Playで入手', replyTitle:'返事が届きました', replyWhat:'{from}さんがしずくを完了しました ✨', replyWhatAnon:'友達がしずくを完了しました ✨', mood:['📌 必ず','💪 応援','🎂 お祝い','🍰 一緒に','😴 休んで','🫧 なんとなく'], parts:['朝','午前','午後','夕方','夜']}
+      hint:'インストール後、このリンクに戻って「しずくプランナーで受け取る」をタップしてください。', prelaunch:'アプリをお持ちの方は上のボタンから受け取れます。インストール先は公開後に表示されます。', manual:'選択したコードをコピーして、アプリの「受け取る」に貼り付けてください。', landTitle:'しずくプランナー', landSub:'やることがしずくになって浮かぶプランナー', later:'あとで', ios:'App Storeで入手', android:'Google Playで入手', replyTitle:'返事が届きました', replyWhat:'{from}さんがしずくを完了しました ✨', replyWhatAnon:'友達がしずくを完了しました ✨', mood:['📌 必ず','💪 応援','🎂 お祝い','🍰 一緒に','😴 休んで','🫧 なんとなく'], parts:['朝','午前','午後','夕方','夜']}
     : EN? {title:'A bubble arrived', from:'from {from}', fromAnon:'from a friend', open:'Open in Bubbly', copy:'Copy the text', copied:'Copied · paste it into Receive in Bubbly', bad:'Couldn’t find a bubble here. Copy the whole message and paste it into Receive in the app.',
-      hint:'Opens right away if you have the app. If not, the bubble is copied for you — install, then paste it into Receive.', copiedAuto:'The bubble is copied · after installing, paste it into Receive', landTitle:'Bubbly', landSub:'A planner where your to-dos float up as bubbles', later:'Later', ios:'Get it on the App Store', android:'Get it on Google Play', replyTitle:'A reply arrived', replyWhat:'{from} finished your bubble ✨', replyWhatAnon:'Your friend finished your bubble ✨', mood:['📌 Must','💪 Go!','🎂 Congrats','🍰 Together','😴 Rest','🫧 Just'], parts:['morning','midmorning','afternoon','evening','night']}
+      hint:'After installing, return to this link and tap “Open in Bubbly”.', prelaunch:'Already have Bubbly? Open it above. The download link will appear here when available.', manual:'Copy the selected code and paste it into Receive in Bubbly.', landTitle:'Bubbly', landSub:'A planner where your to-dos float up as bubbles', later:'Later', ios:'Get it on the App Store', android:'Get it on Google Play', replyTitle:'A reply arrived', replyWhat:'{from} finished your bubble ✨', replyWhatAnon:'Your friend finished your bubble ✨', mood:['📌 Must','💪 Go!','🎂 Congrats','🍰 Together','😴 Rest','🫧 Just'], parts:['morning','midmorning','afternoon','evening','night']}
     : {title:'방울이 도착했어요', from:'{from} 님이 보냈어요', fromAnon:'친구가 보냈어요', open:'방울 플래너로 받기', copy:'글 복사하기', copied:'복사했어요 · 앱의 ‘받기’에 붙여 넣어요', bad:'방울 글을 찾지 못했어요. 받은 글을 처음부터 끝까지 복사해서 앱의 ‘받기’에 붙여 넣어 주세요.',
-      hint:'앱이 있으면 바로 열려요. 없으면 방울 글을 복사해 둘게요. 설치한 뒤 ‘받기’에 붙여 넣어요.', copiedAuto:'방울 글을 복사해 뒀어요 · 설치한 뒤 ‘받기’에 붙여 넣어요', landTitle:'방울 플래너', landSub:'할 일이 방울이 되어 떠오르는 플래너', later:'나중에', ios:'App Store에서 받기', android:'Google Play에서 받기', replyTitle:'답이 왔어요', replyWhat:'{from} 님이 방울을 끝냈어요 ✨', replyWhatAnon:'친구가 방울을 끝냈어요 ✨', mood:['📌 꼭','💪 응원','🎂 축하','🍰 같이','😴 쉬어','🫧 그냥'], parts:['아침','오전','오후','저녁','밤']};
+      hint:'설치한 뒤 이 링크로 돌아와 ‘방울 플래너로 받기’를 눌러 주세요.', prelaunch:'설치한 분은 위 버튼으로 받을 수 있어요. 스토어 주소는 출시 후 여기에 표시돼요.', manual:'선택된 코드를 복사해 앱의 ‘받기’에 붙여 넣어 주세요.', landTitle:'방울 플래너', landSub:'할 일이 방울이 되어 떠오르는 플래너', later:'나중에', ios:'App Store에서 받기', android:'Google Play에서 받기', replyTitle:'답이 왔어요', replyWhat:'{from} 님이 방울을 끝냈어요 ✨', replyWhatAnon:'친구가 방울을 끝냈어요 ✨', mood:['📌 꼭','💪 응원','🎂 축하','🍰 같이','😴 쉬어','🫧 그냥'], parts:['아침','오전','오후','저녁','밤']};
   var $=function(id){ return document.getElementById(id); };
   if(JA){ $('pv').textContent='プライバシーポリシー'; $('pv').href='privacy-ja.html'; } else if(EN){ $('pv').textContent='Privacy Policy'; $('pv').href='privacy-en.html'; } document.documentElement.lang=LG;
   $('title').textContent=T.title; $('open').textContent=T.open; $('copy').textContent=T.copy; $('hint').textContent=T.hint; $('bad').textContent=T.bad; $('ios').textContent=T.ios; $('android').textContent=T.android;
-  if(STORE_IOS){ $('ios').href=STORE_IOS; $('ios').hidden=false; } if(STORE_ANDROID){ $('android').href=STORE_ANDROID; $('android').hidden=false; }
+  var platform=/Android/i.test(navigator.userAgent)? 'android' : /iPhone|iPod|iPad/i.test(navigator.userAgent) || (/Macintosh/i.test(navigator.userAgent) && navigator.maxTouchPoints>1)? 'ios' : '';
+  var canInstall=false;
+  ['ios','android'].forEach(function(os){
+    if(stores[os] && (!platform || os===platform)){ $(os).href=stores[os]; $(os).hidden=false; canInstall=true; }
+  });
+  $('hint').textContent=canInstall? T.hint : T.prelaunch;
+  window.addEventListener('hashchange', function(){ location.reload(); });
   var hs=''; try{ hs=decodeURIComponent(location.hash||''); }catch(e){ hs=location.hash||''; }
   var m=/BGL1(R?)\.([A-Za-z0-9_-]{16,2400})(?:\.([A-Za-z0-9_-]{64,2400}))?/.exec(hs), code=m? m[0] : '', p=null, reply=!!(m && m[1]);   // 끝의 '.…'은 보낸 사람의 얼굴 사진(2026-10-19) · BGL1R.은 '끝냈어요' 답(2026-10-31)
   if(m){ try{ var b=m[2].replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; p=JSON.parse(decodeURIComponent(escape(atob(b)))); }catch(e){ p=null; } }
@@ -90,7 +98,8 @@
     return '<svg viewBox="0 0 26 26" aria-hidden="true"><circle cx="7.9" cy="15.2" r="1.7" fill="#FF9E8C" opacity=".45"/><circle cx="18.1" cy="15.2" r="1.7" fill="#FF9E8C" opacity=".45"/>'+eyes+mouth+'</svg>';
   }
   function sm(e0, e1, x){ var u=Math.max(0, Math.min(1, (x-e0)/(e1-e0))); return u*u*(3-2*u); }
-  // 보낸 사람의 눈 · 코 · 입(2026-10-19): 앱 myface.js와 같은 판(6 — 표를 뺀 작은 컬러 JPEG 128×96 4:2:0, 두 눈 · 코 · 입 자리 + 살빛)과 같은 그림(photoCanvas — 살빛을 뒷배경으로 옮긴다)
+  // 보낸 사람의 눈 · 코 · 입(2026-10-19): 앱 myface.js와 같은 판(6 — 표를 뺀 작은 컬러 JPEG 128×96 4:2:0, 두 눈 · 코 · 입 자리 + 살빛). 2026-11-17부터 앱과 같은 길(photoMaps):
+  // 살빛은 칠하지 않고, 그 자리의 살빛보다 어두운 만큼 방울을 어둡게(검은빛), 흰자 · 이처럼 밝은 만큼 밝게(흰빛)만 — 살과 같은 곳은 비워 방울 빛이 그대로 비친다
   var JQ=[16,11,10,16,24,40,51,61,12,12,14,19,26,58,60,55,14,13,16,24,40,57,69,56,14,17,22,29,51,87,80,62,18,22,37,56,68,109,103,77,24,35,55,64,81,104,113,92,49,64,78,87,103,121,120,101,72,92,95,98,112,100,103,99];
   var CQ=[17,18,24,47,99,99,99,99,18,21,26,66,99,99,99,99,24,26,56,99,99,99,99,99,47,66,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99,99];
   var ZZ=[0,1,8,16,9,2,3,10,17,24,32,25,18,11,4,5,12,19,26,33,40,48,41,34,27,20,13,6,7,14,21,28,35,42,49,56,57,50,43,36,29,22,15,23,30,37,44,51,58,59,52,45,38,31,39,46,53,60,61,54,47,55,62,63];
@@ -99,42 +108,84 @@
   var FEATURES=[[-0.38, -0.24, 0.23, 0.21], [0.38, -0.24, 0.23, 0.21], [0, 0.12, 0.16, 0.21], [0, 0.52, 0.34, 0.16]], SCALE=[1.15, 1.15, 1.1, 1.15], AW=128, AH=96, AK=100;
   var PATCHES=[[-0.62, -0.48, 0, 0, 48, 48], [0.14, -0.48, 48, 0, 48, 48], [-0.16, -0.12, 96, 0, 32, 48], [-0.48, 0.28, 0, 48, 96, 48]];
   function fdraw(ou, ov){ var w=0, k=-1, su=0, sv=0, i; for(i=0;i<4;i++){ var F=FEATURES[i], u=F[0]+(ou-F[0])/SCALE[i], v=F[1]+(ov-F[1])/SCALE[i], e=Math.sqrt(Math.pow((u-F[0])/F[2], 2)+Math.pow((v-F[1])/F[3], 2)); if(e<1){ var wi=1-sm(0.62, 1, e); if(wi>w){ w=wi; k=i; su=u; sv=v; } } } return [w, k, su, sv]; }
+  function blur(A, w, h, r){ var T=new Float32Array(A.length), B=new Float32Array(A.length), n=2*r+1, x, y, k, t;
+    for(y=0;y<h;y++) for(x=0;x<w;x++){ t=0; for(k=-r;k<=r;k++) t+=A[y*w+Math.max(0, Math.min(w-1, x+k))]; T[y*w+x]=t/n; }
+    for(y=0;y<h;y++) for(x=0;x<w;x++){ t=0; for(k=-r;k<=r;k++) t+=T[Math.max(0, Math.min(h-1, y+k))*w+x]; B[y*w+x]=t/n; }
+    return B; }
+  function skinOf(YA, CB, CR, ref){   // 그 자리의 살빛 밝기(앱 photoSkin과 같다): 살과 닮은 칸만 무게를 주고 넓게 흐린다
+    var n=AW*AH, rY=ref[0]/255, rCb=(ref[1]-128)/255, rCr=(ref[2]-128)/255, wt=new Float32Array(n), out=new Float32Array(n), i, j, p;
+    for(i=0;i<n;i++){ var dy=(YA[i]-rY)/0.2, dc=Math.sqrt((CB[i]-rCb)*(CB[i]-rCb)+(CR[i]-rCr)*(CR[i]-rCr))/0.05; wt[i]=Math.exp(-(dy*dy+dc*dc)); }
+    for(p=0;p<4;p++){
+      var P=PATCHES[p], pw=P[4], m=pw*P[5], w0=new Float32Array(m), a=new Float32Array(m), idx=new Int32Array(m);
+      for(j=0;j<m;j++){ idx[j]=(P[3]+Math.floor(j/pw))*AW+P[2]+j%pw; w0[j]=wt[idx[j]]; a[j]=YA[idx[j]]*w0[j]; }
+      var den=blur(blur(w0, pw, P[5], 7), pw, P[5], 7), num=blur(blur(a, pw, P[5], 7), pw, P[5], 7);
+      for(j=0;j<m;j++) out[idx[j]]=den[j]>1e-3? num[j]/den[j] : rY;
+    }
+    return out; }
   function qt(base, q){ var sc=q<50? 5000/q : 200-2*q; return base.map(function(v){ return Math.max(1, Math.min(255, Math.floor((v*sc+50)/100))); }); }
   function photo(ph, done){
     var b=ph.replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='='; var bin; try{ bin=atob(b); }catch(e){ return; }
-    if(bin.charCodeAt(0)!==6) return; var q=bin.charCodeAt(1), ref=[bin.charCodeAt(2), bin.charCodeAt(3), bin.charCodeAt(4)], i; if(q<20 || q>95 || bin.length<40) return;
+    var version=bin.charCodeAt(0), portrait=version===7;
+    if(!portrait && version!==6 || (portrait && bin.length>1502)) return; var q=bin.charCodeAt(1), ref=[bin.charCodeAt(2), bin.charCodeAt(3), bin.charCodeAt(4)], i; if(q<20 || q>95 || bin.length<40) return;
     var QY=qt(JQ, q), QC=qt(CQ, q), h=[0xFF,0xD8,0xFF,0xDB,0,132,0]; for(i=0;i<64;i++) h.push(QY[ZZ[i]]); h.push(1); for(i=0;i<64;i++) h.push(QC[ZZ[i]]);
-    h=h.concat([0xFF,0xC0,0,17,8,AH>>8,AH&255,AW>>8,AW&255,3, 1,0x22,0, 2,0x11,1, 3,0x11,1, 0xFF,0xC4,0,19+DCV.length,0x00], DCB, DCV, [0xFF,0xC4,0,19+ACV.length,0x10], ACB, ACV, [0xFF,0xDA,0,12,3, 1,0, 2,0, 3,0, 0,63,0]);
-    var str=''; for(i=0;i<h.length;i++) str+=String.fromCharCode(h[i]); str+=bin.slice(5)+String.fromCharCode(0xFF, 0xD9);
+    h=h.concat([0xFF,0xC0,0,17,8,0,AH,0,portrait?96:AW,3, 1,0x22,0, 2,0x11,1, 3,0x11,1, 0xFF,0xC4,0,19+DCV.length,0x00], DCB, DCV, [0xFF,0xC4,0,19+ACV.length,0x10], ACB, ACV, [0xFF,0xDA,0,12,3, 1,0, 2,0, 3,0, 0,63,0]);
+    var str=''; for(i=0;i<h.length;i++) str+=String.fromCharCode(h[i]); str+=bin.slice(portrait?2:5)+String.fromCharCode(0xFF, 0xD9);
     var img=new Image();
     img.onload=function(){
-      var t=document.createElement('canvas'); t.width=AW; t.height=AH; var tg=t.getContext('2d'); if(!tg) return; tg.drawImage(img, 0, 0);
-      var D=tg.getImageData(0, 0, AW, AH).data, bk=[30, 60, 80], TY=0.299*bk[0]+0.587*bk[1]+0.114*bk[2], TCb=128-0.168736*bk[0]-0.331264*bk[1]+0.5*bk[2], TCr=128+0.5*bk[0]-0.418688*bk[1]-0.081312*bk[2];   // 뒷배경: 이 페이지 방울의 가운데 빛깔
+      var t=document.createElement('canvas'); t.width=portrait?96:AW; t.height=AH; var tg=t.getContext('2d'); if(!tg) return; tg.drawImage(img, 0, 0);
+      if(portrait){
+        var size=t.width, r=size/2, im=tg.getImageData(0,0,size,size);
+        for(var y=0;y<size;y++) for(var x=0;x<size;x++){
+          im.data[(y*size+x)*4+3]=Math.round(255*(1-sm(0.84,1,Math.hypot(x+0.5-r,y+0.5-r)/r)));
+        }
+        tg.putImageData(im,0,0); done(t); return;
+      }
+      var D=tg.getImageData(0, 0, AW, AH).data, n=AW*AH, YA=new Float32Array(n), CB=new Float32Array(n), CR=new Float32Array(n), i;
+      for(i=0;i<n;i++){ var r0=D[i*4]/255, g0=D[i*4+1]/255, b0=D[i*4+2]/255; YA[i]=0.299*r0+0.587*g0+0.114*b0; CB[i]=-0.168736*r0-0.331264*g0+0.5*b0; CR[i]=0.5*r0-0.418688*g0-0.081312*b0; }
+      var YS=skinOf(YA, CB, CR, ref), skinC=Math.max(0.025, Math.sqrt((ref[1]-128)*(ref[1]-128)+(ref[2]-128)*(ref[2]-128))/255);
       var O=256, hf=O/2, cv=document.createElement('canvas'); cv.width=cv.height=O; var g=cv.getContext('2d'); if(!g) return; var im=g.createImageData(O, O), d=im.data, x, y;
-      var cl=function(v){ return Math.max(0, Math.min(255, Math.round(v))); };
+      var cut=function(v){ return Math.max(0, v-0.05)/0.95; };
       for(y=0;y<O;y++) for(x=0;x<O;x++){ var f=fdraw((x+0.5-hf)/hf, (y+0.5-hf)/hf), w=f[0], k=f[1]; if(w<=0) continue; var P=PATCHES[k], u=f[2], v=f[3];
-        var ax=Math.max(P[2], Math.min(P[2]+P[4]-1.001, P[2]+(u-P[0])*AK-0.5)), ay=Math.max(P[3], Math.min(P[3]+P[5]-1.001, P[3]+(v-P[1])*AK-0.5)), x0=Math.floor(ax), y0=Math.floor(ay), fx=ax-x0, fy=ay-y0, j=(y0*AW+x0)*4, qq=(y*O+x)*4;
-        var at=function(c){ return (D[j+c]*(1-fx)+D[j+4+c]*fx)*(1-fy)+(D[j+AW*4+c]*(1-fx)+D[j+AW*4+4+c]*fx)*fy; }, r=at(0), gg=at(1), bb=at(2);
-        var dY=0.299*r+0.587*gg+0.114*bb-ref[0], Y=TY+(k===2 && dY>0? dY*0.4 : dY), cs=k===2? 0.25 : 0.8, Cb=TCb+cs*((128-0.168736*r-0.331264*gg+0.5*bb)-ref[1]), Cr=TCr+cs*((128+0.5*r-0.418688*gg-0.081312*bb)-ref[2]);   // 앱 photoCanvas와 같다
-        d[qq]=cl(Y+1.402*(Cr-128)); d[qq+1]=cl(Y-0.344136*(Cb-128)-0.714136*(Cr-128)); d[qq+2]=cl(Y+1.772*(Cb-128)); d[qq+3]=Math.round(255*0.95*w); }
+        var ax=Math.max(P[2], Math.min(P[2]+P[4]-1.001, P[2]+(u-P[0])*AK-0.5)), ay=Math.max(P[3], Math.min(P[3]+P[5]-1.001, P[3]+(v-P[1])*AK-0.5)), x0=Math.floor(ax), y0=Math.floor(ay), fx=ax-x0, fy=ay-y0, j=y0*AW+x0, qq=(y*O+x)*4;
+        var at=function(F){ return (F[j]*(1-fx)+F[j+1]*fx)*(1-fy)+(F[j+AW]*(1-fx)+F[j+AW+1]*fx)*fy; };
+        var a=at(YA), base=Math.max(0.04, at(YS)), white=Math.max(sm(0.25, 0.65, 1-Math.sqrt(at(CB)*at(CB)+at(CR)*at(CR))/skinC), sm(0.14, 0.3, a-at(YS)));
+        var dk=(k===2? 0.6 : 1)*1.15*cut(Math.max(0, 1-a/base)), lt=a>base? (k===2? 0.25 : 1)*0.85*white*cut((a-base)/Math.max(0.08, 1-base)) : 0;   // 앱 photoMaps와 같은 수
+        if(dk>=lt){ d[qq]=d[qq+1]=d[qq+2]=0; d[qq+3]=Math.round(255*0.96*w*Math.min(1, dk)); } else { d[qq]=d[qq+1]=d[qq+2]=255; d[qq+3]=Math.round(255*0.96*w*Math.min(1, lt)); } }   // 검은빛으로 어둡게 = 곱하기, 흰빛으로 밝게 = 스크린(같은 셈)
       g.putImageData(im, 0, 0); done(cv);
     };
     img.src='data:image/jpeg;base64,'+btoa(str);
   }
   function when(pl){
     if(!pl || !pl.level || pl.level==='year') return T.later;
-    var d=(pl.month? pl.month+(JA? '月' : EN? '/' : '월 ') : '')+(pl.day? pl.day+(JA? '日' : EN? '' : '일') : '');
-    if(pl.level==='hour' && pl.hour!=null) d+=' '+(pl.hour<10? '0'+pl.hour : pl.hour)+':'+(pl.minute? (pl.minute<10? '0'+pl.minute : pl.minute) : '00');
+    var m=pl.month,y=Number.isInteger(pl.year) && pl.year>=2000 && pl.year<=2100? pl.year : 0;
+    if(!Number.isInteger(m) || m<1 || m>12) return T.later;
+    var isWeek=pl.level==='week', first=isWeek? pl.week : pl.day;
+    var max=new Date(Date.UTC(y||2000,m,0)).getUTCDate(), last=first, known=!!y && (pl.ws===0 || pl.ws===1);
+    if(!Number.isInteger(first) || first<1 || first>max) first=last=0;
+    if(isWeek && first && known){
+      var dow=new Date(Date.UTC(y,m-1,first)).getUTCDay();
+      last=Math.min(max,first+6-(dow-pl.ws+7)%7);
+    }
+    var days=first? String(first)+(last>first?'–'+last:'') : '';
+    var mon=JA? m+'月' : !EN? m+'월' : new Intl.DateTimeFormat('en-US',{month:'long',timeZone:'UTC'}).format(new Date(Date.UTC(2000,m-1,1)));
+    var d=JA? (y?y+'年':'')+mon+(days?days+'日':'') : !EN? (y?y+'년 ':'')+mon+(days?' '+days+'일':'') : mon+(days?' '+days:'')+(y?(days?', ':' ')+y:'');
+    if(isWeek && first && !known) d=JA? d+'からの週' : !EN? d+'에 시작하는 주' : 'Week starting '+d;
+    if(pl.level==='hour' && Number.isInteger(pl.hour) && pl.hour>=0 && pl.hour<24){
+      var minute=Number.isInteger(pl.minute) && pl.minute>=0 && pl.minute<60? pl.minute : 0;
+      var cycle=new Intl.DateTimeFormat(navigator.languages || navigator.language,{hour:'numeric'}).resolvedOptions().hourCycle;
+      d+=' '+new Intl.DateTimeFormat(LG,{timeZone:'UTC',hour:'numeric',minute:'2-digit',hourCycle:cycle}).format(Date.UTC(2000,0,1,pl.hour,minute));
+    }
     else if(pl.level==='part' && pl.part!=null) d+=' '+(T.parts[pl.part]||'');
     return d||T.later;
   }
-  if(reply && p && p.v===1 && p.kind==='done'){   // '끝냈어요' 답(2026-10-31 결함 조사 — 전에는 링크가 없어 받는 사람이 코드를 직접 붙여 넣어야 했다): 앱이 있으면 바로 받는다
+  var valid=p && p.v===1 && typeof p.id==='string' && /^[A-Za-z0-9_-]{6,16}$/.test(p.id);
+  if(valid && reply && p.kind==='done'){   // '끝냈어요' 답(2026-10-31 결함 조사 — 전에는 링크가 없어 받는 사람이 코드를 직접 붙여 넣어야 했다): 앱이 있으면 바로 받는다
     var anonR=!p.from || p.from==='친구' || p.from==='A friend' || p.from==='友達';
     $('title').textContent=T.replyTitle; $('from').textContent='';
     $('what').textContent=anonR? T.replyWhatAnon : T.replyWhat.replace('{from}', p.from); $('when').textContent=''; $('mood').textContent='';
     $('card').hidden=false; $('bub').innerHTML=face('happy');
     document.title=T.replyTitle;
-  }else if(p && p.v===1 && p.text){
+  }else if(valid && !reply && typeof p.text==='string' && p.text.trim()){
     var anon=!p.from || p.from==='친구' || p.from==='A friend' || p.from==='友達';   // 이름 없이 보낸 방울(2026-10-19 — "친구 님이"는 어색했다)
     $('from').textContent=anon? T.fromAnon : T.from.replace('{from}', p.from);
     $('what').textContent=p.text; $('when').textContent=when(p.place); $('mood').textContent=T.mood[(p.mood||6)-1]||'';
@@ -146,15 +197,21 @@
     $('title').textContent=T.landTitle; $('from').textContent=T.landSub; $('open').hidden=true; $('copy').hidden=true; $('hint').hidden=true; $('bub').innerHTML=face('smile');
     document.title=T.landTitle;
   }else{ $('bad').hidden=false; $('open').hidden=true; $('copy').hidden=true; $('bub').innerHTML=face('sleepy'); }
-  $('open').addEventListener('click', function(){
-    try{ if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(function(){ $('hint').textContent=T.copiedAuto; }, function(){}); }catch(e){}   // 누르는 순간 복사(2026-10-19 — 스토어로 갔다 오면 방울을 잃었다)
-    var t0=Date.now(); location.href='bubbly://receive#'+code;                       // 앱이 있으면 바로 받는다(main.js appUrlOpen)
-    setTimeout(function(){ if(Date.now()-t0<2600 && !document.hidden){ var s=/iPhone|iPad/.test(navigator.userAgent)? STORE_IOS : STORE_ANDROID; if(s) location.href=s; else $('copy').click(); } }, 1500);
-  });
-  $('copy').addEventListener('click', function(){
-    var text=code; var done=function(){ $('hint').textContent=T.copied; };
-    if(navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, function(){ prompt('', text); });
-    else prompt('', text);
+  if(!$('card').hidden){
+    $('open').href='bubbly://receive#'+code;
+    $('open').hidden=false;
+  }else $('hint').hidden=true;
+  $('copy').addEventListener('click', async function(){
+    if(!code || $('card').hidden) return;
+    try{
+      await navigator.clipboard.writeText(code);
+      $('manual').hidden=true;
+      $('hint').textContent=T.copied;
+    }catch(e){
+      var field=$('manual'); field.value=code; field.hidden=false;
+      field.focus(); field.select(); field.setSelectionRange(0,code.length);
+      $('hint').textContent=T.manual;
+    }
   });
 })();
 </script>

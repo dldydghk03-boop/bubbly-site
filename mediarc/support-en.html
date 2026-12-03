@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>메디악 Support</title>
+<style>
+  :root { color-scheme: light dark; --ink: #16181d; --sub: #5b6270; --line: #e3e6eb; --bg: #ffffff; --accent: #1f5fd1; --soft: #f4f6f9; }
+  @media (prefers-color-scheme: dark) { :root { --ink: #eceef2; --sub: #a3a9b5; --line: #2c3038; --bg: #111317; --accent: #7aa7ff; --soft: #1a1d23; } }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.7 -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif; word-break: keep-all; }
+  main { max-width: 720px; margin: 0 auto; padding: 48px 22px 72px; }
+  h1 { font-size: 1.75rem; line-height: 1.3; letter-spacing: -0.02em; margin: 0 0 8px; }
+  .meta { color: var(--sub); margin: 0 0 28px; }
+  h2 { font-size: 1.1rem; margin: 36px 0 12px; letter-spacing: -0.01em; }
+  p, li { margin: 0 0 10px; }
+  ol { padding-left: 1.3em; }
+  .contact { background: var(--soft); border-radius: 12px; padding: 18px; margin: 0 0 8px; }
+  .contact a { font-weight: 600; font-size: 1.05rem; }
+  details { border-top: 1px solid var(--line); padding: 14px 0; }
+  details:last-of-type { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; font-weight: 600; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--sub); font-weight: 400; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 10px 0 0; color: var(--ink); }
+  a { color: var(--accent); }
+  footer { margin-top: 48px; color: var(--sub); font-size: 0.9rem; }
+</style>
+</head>
+<body>
+<main>
+  <h1>메디악 Support</h1>
+  <p class="meta">A study dictionary that shows medical abbreviation meanings in a small window over your notes.</p>
+
+  <div class="contact">
+    <p>Questions, or an abbreviation with a wrong meaning? Email us.</p>
+    <a href="mailto:dldydghk03@gmail.com?subject=%5B%EB%A9%94%EB%94%94%EC%95%85%5D%20Question">dldydghk03@gmail.com</a>
+  </div>
+
+  <h2>How it works</h2>
+  <ol>
+    <li>Tap ‘Start Reading’ in 메디악.</li>
+    <li>Allow it in the system screen-sharing dialog.</li>
+    <li>Go to your notes or lecture app, and the meanings of abbreviations on screen appear in a small window.</li>
+  </ol>
+
+  <h2>FAQ</h2>
+  <details>
+    <summary>The small window doesn’t appear.</summary>
+    <p>Check that you tapped ‘Start Reading’ and allowed screen sharing. If Picture in Picture is turned off in Settings, the small window can’t appear. The app requires iOS or iPadOS 27 or later. Screen reading also requires system screen sharing. After canceling or stopping sharing, tap Start Reading to try again. You can also open Dictionary and search for an abbreviation such as eGFR offline.</p>
+  </details>
+  <details>
+    <summary>A meaning is wrong, or an abbreviation is missing.</summary>
+    <p>Tap ‘Report a problem’ on the abbreviation screen to email us directly. You can also add abbreviations that aren’t in the dictionary.</p>
+  </details>
+  <details>
+    <summary>How does it choose between meanings?</summary>
+    <p>It looks at other words and abbreviations on the screen and your chosen subject, then shows the most likely meaning first. See the others with the small window’s buttons or on the detail screen in the app.</p>
+  </details>
+  <details>
+    <summary>Where does my screen content go?</summary>
+    <p>Nowhere. The screen is read only on your device and is never saved or sent. There is no sign-up and no ads.</p>
+  </details>
+  <details>
+    <summary>Which languages does it read?</summary>
+    <p>It follows your device language: Korean and English on Korean devices, English elsewhere. You can change the recognition language in Settings.</p>
+  </details>
+  <details>
+    <summary>How do I delete my Wordbook and settings?</summary>
+    <p>You can clear records in the app’s Settings. Deleting the app deletes your Wordbook and settings too.</p>
+  </details>
+  <details>
+    <summary>Can I use it in clinical practice?</summary>
+    <p>메디악 is a study reference. Check your lecture notes before exams, and don’t use it for clinical decisions such as diagnosis or treatment. English explanations are machine-translated from the Korean originals and have not been reviewed by clinicians.</p>
+  </details>
+
+  <footer><a href="privacy-en.html">Privacy Policy</a> · <a href="support.html">한국어</a></footer>
+</main>
+</body>
+</html>
